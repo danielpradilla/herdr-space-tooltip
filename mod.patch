@@ -1,0 +1,30 @@
+--- a/main.js
++++ b/main.js
+@@ -71,7 +71,7 @@
+   footer(t, narrow) {
+     const machine = spaces().find(s => s.active)?.machine ?? null;
+     const label = machine ?? "This computer";
+-    const openMachines = () => openOverlay({ mod: "sheet-side", kind: "popup", width: 220, height: 320,
++    const openMachines = () => openOverlay({ mod: "space-tooltip", kind: "popup", width: 220, height: 320,
+       props: { menu: "machines" } });
+     const { app, mode } = updates();
+     const settings = this.button(t, "sheet-settings", "settings", "Settings", () => run("app.settings"))
+--- a/spaces.js
++++ b/spaces.js
+@@ -350,7 +350,7 @@
+   }
+ 
+   menu(w) {
+-    openOverlay({ mod: "sheet-side", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
++    openOverlay({ mod: "space-tooltip", kind: "popup", width: 216, height: 260, props: { menu: "space", space: w.id } });
+   }
+ 
+   orderingDue(now, ms) {
+@@ -530,6 +530,7 @@
+     return v_flex()
+       .relative()
+       .id(`space-${w.id}`)
++      .tooltip(w.name)
+       .px(8)
+       .h(tree ? 28 : 30)
+       .flex_none()
